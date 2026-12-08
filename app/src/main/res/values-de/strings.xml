@@ -12,6 +12,7 @@
     <string name="new_folder">neuer Ordner</string>
     <string name="new_folder_name">Name des neuen Ordners</string>
     <string name="rename">umbenennen</string>
+    <string name="name_this">dieses Dokument benennen</string>
     <string name="rename_hint">Name (leer: nur das Datum)</string>
     <string name="delete_folder">Ordner löschen</string>
     <string name="delete_folder_q">den Ordner « %1$s » löschen? Seine Scans bleiben in „alle Scans“.</string>
@@ -62,6 +63,8 @@
     <string name="share_pdf">PDF</string>
     <string name="share_pdf_hint">die Seiten mit ihrem Text, durchsuchbar</string>
     <string name="share_pdfs_hint">ein PDF pro Dokument, Text durchsuchbar</string>
+    <string name="share_pdf_light">leichteres PDF</string>
+    <string name="share_pdf_light_hint">kleiner, zum Versenden per E-Mail</string>
     <string name="share_images">Bilder</string>
     <string name="share_text">Text</string>
     <string name="share_text_hint">die auf den Seiten gelesenen Wörter</string>

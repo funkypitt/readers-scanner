@@ -12,6 +12,7 @@
     <string name="new_folder">nova pasta</string>
     <string name="new_folder_name">nome da nova pasta</string>
     <string name="rename">mudar o nome</string>
+    <string name="name_this">dar um nome a este documento</string>
     <string name="rename_hint">nome (vazio: só a data)</string>
     <string name="delete_folder">eliminar a pasta</string>
     <string name="delete_folder_q">eliminar a pasta « %1$s »? As digitalizações ficam em todas as digitalizações.</string>
@@ -62,6 +63,8 @@
     <string name="share_pdf">PDF</string>
     <string name="share_pdf_hint">as páginas com o texto, pesquisável</string>
     <string name="share_pdfs_hint">um PDF por documento, texto pesquisável</string>
+    <string name="share_pdf_light">PDF mais leve</string>
+    <string name="share_pdf_light_hint">mais pequeno, para enviar por e-mail</string>
     <string name="share_images">imagens</string>
     <string name="share_text">texto</string>
     <string name="share_text_hint">as palavras lidas nas páginas</string>

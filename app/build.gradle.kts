@@ -12,8 +12,8 @@ android {
         applicationId = "com.freedomfighter.readersscanner"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.5.1"
+        versionCode = 14
+        versionName = "1.6.0"
         // Phones, and x86_64 for the emulator; -Pabis=arm64-v8a for a phone-only APK.
         ndk { abiFilters += ((project.findProperty("abis") as String?)?.split(",") ?: listOf("arm64-v8a", "armeabi-v7a", "x86_64")) }
     }

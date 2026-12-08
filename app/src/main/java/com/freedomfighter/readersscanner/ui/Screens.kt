@@ -512,13 +512,15 @@ fun DocScreen(nav: Nav, app: App, id: String) {
     var showText by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val tick = rememberTick()
     val widthPx = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.roundToPx() }
     BackHandler { if (showText) showText = false else nav.pop() }
     Page {
         Column(Modifier.fillMaxSize()) {
-            ScreenTitleActions(d.name ?: whenLabel(context, d.created), onBack = { nav.pop() }, actions = listOf("⋯" to { menu = true }))
+            // the name is a field: a touch on it names or renames the document
+            ScreenTitleActions(d.name ?: stringResource(R.string.name_this), onBack = { nav.pop() }, actions = listOf("⋯" to { menu = true }), onTitle = { renaming = true }, asked = d.name == null)
             val status = statusLabel(context, d, working)
             val readBy = readerName(context, d.readBy)
             val count = Store.pageCount(d)
@@ -572,6 +574,8 @@ fun DocScreen(nav: Nav, app: App, id: String) {
         }
     }
     if (menu) DocMenu(nav, app, d) { menu = false }
+    if (renaming) TextPrompt(stringResource(R.string.rename_hint), initial = d.name.orEmpty(), selectAll = true, allowEmpty = true, capitalize = true,
+        onDone = { Store.rename(d.id, it); renaming = false; app.sync(500) }, onCancel = { renaming = false })
     if (sharing) ShareMenu(app, listOf(d)) { sharing = false }
 }
 

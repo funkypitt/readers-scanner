@@ -12,6 +12,7 @@
     <string name="new_folder">nueva carpeta</string>
     <string name="new_folder_name">nombre de la nueva carpeta</string>
     <string name="rename">cambiar el nombre</string>
+    <string name="name_this">nombrar este documento</string>
     <string name="rename_hint">nombre (vacío: solo la fecha)</string>
     <string name="delete_folder">eliminar la carpeta</string>
     <string name="delete_folder_q">¿eliminar la carpeta « %1$s »? Sus escaneos siguen en todos los escaneos.</string>
@@ -62,6 +63,8 @@
     <string name="share_pdf">PDF</string>
     <string name="share_pdf_hint">las páginas con su texto, buscable</string>
     <string name="share_pdfs_hint">un PDF por documento, texto buscable</string>
+    <string name="share_pdf_light">PDF más ligero</string>
+    <string name="share_pdf_light_hint">más pequeño, para enviar por correo</string>
     <string name="share_images">imágenes</string>
     <string name="share_text">texto</string>
     <string name="share_text_hint">las palabras leídas en las páginas</string>

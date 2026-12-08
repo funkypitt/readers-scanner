@@ -12,6 +12,7 @@
     <string name="new_folder">new folder</string>
     <string name="new_folder_name">name of the new folder</string>
     <string name="rename">rename</string>
+    <string name="name_this">name this document</string>
     <string name="rename_hint">name (empty: the date alone)</string>
     <string name="delete_folder">delete the folder</string>
     <string name="delete_folder_q">delete the folder « %1$s »? Its scans stay in all scans.</string>
@@ -62,6 +63,8 @@
     <string name="share_pdf">PDF</string>
     <string name="share_pdf_hint">the pages with their text, searchable</string>
     <string name="share_pdfs_hint">one PDF per document, text searchable</string>
+    <string name="share_pdf_light">lighter PDF</string>
+    <string name="share_pdf_light_hint">smaller, to send by e-mail</string>
     <string name="share_images">images</string>
     <string name="share_text">text</string>
     <string name="share_text_hint">the words read on the pages</string>

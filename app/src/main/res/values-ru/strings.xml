@@ -12,6 +12,7 @@
     <string name="new_folder">новая папка</string>
     <string name="new_folder_name">название новой папки</string>
     <string name="rename">переименовать</string>
+    <string name="name_this">назвать документ</string>
     <string name="rename_hint">название (пусто — только дата)</string>
     <string name="delete_folder">удалить папку</string>
     <string name="delete_folder_q">удалить папку « %1$s »? Её сканы останутся во «всех сканах».</string>
@@ -62,6 +63,8 @@
     <string name="share_pdf">PDF</string>
     <string name="share_pdf_hint">страницы с текстом, доступным для поиска</string>
     <string name="share_pdfs_hint">по одному PDF на документ, с поиском по тексту</string>
+    <string name="share_pdf_light">облегчённый PDF</string>
+    <string name="share_pdf_light_hint">поменьше, чтобы отправить по почте</string>
     <string name="share_images">изображения</string>
     <string name="share_text">текст</string>
     <string name="share_text_hint">слова, прочитанные на страницах</string>

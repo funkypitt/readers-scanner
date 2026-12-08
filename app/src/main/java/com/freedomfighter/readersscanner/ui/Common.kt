@@ -10,6 +10,8 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -243,8 +245,27 @@ fun ScreenTitle(title: String, onBack: (() -> Unit)?, trailing: String? = null, 
 
 /** Title line with several actions on the right (search, menu…). */
 @Composable
-fun ScreenTitleActions(title: String, onBack: (() -> Unit)?, actions: List<Pair<String, () -> Unit>>) {
+fun ScreenTitleActions(title: String, onBack: (() -> Unit)?, actions: List<Pair<String, () -> Unit>>, onTitle: (() -> Unit)? = null, asked: Boolean = false) {
     val colors = LocalColors.current
+    // A title that can be changed is a field: underlined, in the ink of what is written (dim
+    // while it only asks for a name), and a touch on it opens it. « ← » alone goes back.
+    if (onTitle != null) {
+        Row(
+            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars).padding(start = rowPadH, end = rowPadH - 10.dp, top = 14.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (onBack != null) T("←  ", Modifier.noRippleClickable(onClick = onBack), size = LocalTypo.current.title, color = colors.dim, align = TextAlign.Start, maxLines = 1)
+            val line = colors.dim
+            T(title, Modifier.weight(1f).noRippleClickable(onClick = onTitle)
+                .drawBehind { drawLine(line, Offset(0f, size.height + 4.dp.toPx()), Offset(size.width, size.height + 4.dp.toPx()), 1.dp.toPx()) },
+                size = LocalTypo.current.title, color = if (asked) colors.dim else colors.fg, maxLines = 1, align = TextAlign.Start)
+            actions.forEach { (label, action) ->
+                T(label, Modifier.noRippleClickable(onClick = action).padding(horizontal = 10.dp), size = LocalTypo.current.title, align = TextAlign.End, maxLines = 1)
+            }
+        }
+        Rule()
+        return
+    }
     Row(
         Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars).padding(start = rowPadH, end = rowPadH - 10.dp, top = 14.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically

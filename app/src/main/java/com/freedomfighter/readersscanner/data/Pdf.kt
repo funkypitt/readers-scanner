@@ -30,13 +30,33 @@ object Pdf {
     }
 
     /** A copy named after the document, for the share sheet and "open with". */
-    fun shareCopy(context: Context, doc: Doc): File? {
+    fun shareCopy(context: Context, doc: Doc, light: Boolean = false): File? {
         val pdf = ensure(context, doc) ?: return null
         val dir = File(context.cacheDir, "share").apply { mkdirs() }
         dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 3_600_000) it.delete() }
         val out = File(dir, Store.fileName(doc))
-        pdf.copyTo(out, overwrite = true)
+        // the lighter copy, or the PDF as it is when it cannot be made lighter
+        if (!(light && LightPdf.write(pdf, out, ::shrink) && out.length() < pdf.length())) pdf.copyTo(out, overwrite = true)
         return out
+    }
+
+    /** A page's picture for the lighter copy: an A4's long side at 150 dots per inch, compressed harder. */
+    fun shrink(jpeg: ByteArray): LightPdf.Picture? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, bounds)
+        val long = maxOf(bounds.outWidth, bounds.outHeight)
+        if (long <= 0) return null
+        var sample = 1
+        while (long / (sample * 2) >= LightPdf.SIDE) sample *= 2
+        val full = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
+        val k = LightPdf.SIDE.toFloat() / maxOf(full.width, full.height)
+        val small = if (k < 1f) android.graphics.Bitmap.createScaledBitmap(full, Math.round(full.width * k).coerceAtLeast(1), Math.round(full.height * k).coerceAtLeast(1), true) else full
+        val out = java.io.ByteArrayOutputStream()
+        small.compress(android.graphics.Bitmap.CompressFormat.JPEG, LightPdf.QUALITY, out)
+        val picture = LightPdf.Picture(out.toByteArray(), small.width, small.height, 3)
+        if (small !== full) small.recycle()
+        full.recycle()
+        return picture
     }
 
     /**

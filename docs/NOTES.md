@@ -123,6 +123,24 @@ folders. Documents named by earlier versions keep the name they have. `tools/str
 again the source of every text (1.1.1 had edited the XML files directly: the table was rebuilt
 from them).
 
+**Since 1.6.0 the name at the top of a document is a field** (`ScreenTitleActions(onTitle = …)`:
+underlined, in the ink of the text, « name this document » in dim while there is none): a touch
+on it opens the same prompt as ⋯ › rename. « ← » alone goes back on that screen. Asked by the
+user: naming or renaming a document just scanned « should be much easier and more intuitive (a
+click on the title, for instance) ».
+
+## The lighter PDF (1.6.0)
+
+Asked by the user, to send a document attached. Share › « lighter PDF »: `LightPdf.write` copies
+the PDF object by object and rewrites only the pages' pictures (`Pdf.shrink`: 1754 points on the
+long side, an A4 at 150 dpi, JPEG quality 50), so the sheet's size and the text under the pages
+stay as they are. The same method as the desktop app's `lighter_pdf`; it reads the PDFs made by
+Tesseract, by `Pdf.write` and by the desktop app (plain cross-reference table, JPEG pictures),
+and anything else is shared as it is. `Bitmap.compress` always writes three components: a grey
+picture's colour space becomes DeviceRGB. Seen on the emulator (free engines, a synthetic
+letter, « clean » look): 391 kB → 104 kB, the same 142 words out of pdftotext, Ghostscript silent.
+`LightPdfTest` checks the writer with a stand-in shrinker (no BitmapFactory on the JVM).
+
 ## Testing
 
 - Unit tests: `./gradlew testDebugUnitTest` (synthetic scenes drawn in pure Kotlin: dark table,
