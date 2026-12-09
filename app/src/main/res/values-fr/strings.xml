@@ -143,9 +143,6 @@
     <string name="capture_engine">trouver la page</string>
     <string name="text_engine">lire le texte</string>
     <string name="google_hint">Chaque étape peut utiliser ML Kit de Google ou les moteurs libres. Le scanner de ML Kit a besoin des services Google Play et montre son propre écran (la langue se choisit alors dans la révision) ; son lecteur ne connaît que l\'alphabet latin (le russe est lu par Tesseract). Il envoie des statistiques d\'utilisation à Google, jamais vos documents.</string>
-    <string name="compare_readers">comparer les lecteurs</string>
-    <string name="compare_hint">Chaque lecteur de ce téléphone, sur les mêmes pages (%1$s). Rien n\'est enregistré.</string>
-    <string name="compare_stats">%1$s s · %2$d mots</string>
     <string name="hold_still">ne bougez plus…</string>
     <string name="page_blurred">la page %1$d est floue</string>
     <string name="retake_short">reprendre</string>

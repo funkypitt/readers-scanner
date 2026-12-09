@@ -52,7 +52,6 @@ All three deliver the same file, with the same signature.
     ./gradlew -Pabis=arm64-v8a,armeabi-v7a assemblePubliqueRelease
     ./gradlew testPubliqueDebugUnitTest
 
-`prive` is a test build (its own package) with a screen comparing the readers on the same pages.
 Strings for the six languages are generated from the table in `tools/strings.py`.
 
 MIT licence. Tesseract, Leptonica and the tessdata models are Apache 2.0; Google ML Kit is

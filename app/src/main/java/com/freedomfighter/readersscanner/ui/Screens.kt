@@ -118,7 +118,6 @@ sealed class Screen {
     data class Viewer(val id: String, val page: Int) : Screen()
     data object Search : Screen()
     /** Private build: every reader on the same document, side by side. */
-    data class Compare(val id: String) : Screen()
     data object Settings : Screen()
 }
 
@@ -459,7 +458,6 @@ fun DocMenu(nav: Nav, app: App, d: Doc, onDismiss: () -> Unit) {
         *(if (d.remote) emptyArray() else arrayOf(
             MenuItem(stringResource(R.string.edit_pages)) { ScanActivity.start(context, doc = d.id, review = true) },
             MenuItem(stringResource(R.string.read_again)) { shown = false; reading = true })),
-        *(if (com.freedomfighter.readersscanner.BuildConfig.FLAVOR == "prive") arrayOf(MenuItem(stringResource(R.string.compare_readers)) { nav.push(Screen.Compare(d.id)) }) else emptyArray()),
         MenuItem(stringResource(R.string.delete)) { shown = false; deleting = true }
     ), onDismiss = { shown = false; close() })
     if (renaming) TextPrompt(stringResource(R.string.rename_hint), initial = d.name.orEmpty(), selectAll = true, allowEmpty = true, capitalize = true,
@@ -616,51 +614,6 @@ fun ViewerScreen(nav: Nav, id: String, start: Int) {
         }
         Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars).background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = rowPadH, vertical = 12.dp)) {
             T("←  " + (pager.currentPage + 1) + " / " + count, Modifier.noRippleClickable { nav.pop() }, size = LocalTypo.current.title, color = Color.White, maxLines = 1)
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------------------------
-// Compare (private build): each reader on the same pages, its time, its text
-// ---------------------------------------------------------------------------------------------
-
-@Composable
-fun CompareScreen(nav: Nav, id: String) {
-    val context = LocalContext.current
-    val d = remember(id) { Store.doc(id) } ?: run { LaunchedEffect(Unit) { nav.pop() }; return }
-    val readers = remember(id) { Ocr.readers(context, d.lang) }
-    val trials = remember { mutableStateListOf<Ocr.Trial>() }
-    LaunchedEffect(id) {
-        trials.clear()
-        for (r in readers) trials.add(withContext(Dispatchers.Default) { Ocr.trial(context, d, r) })
-    }
-    BackHandler { nav.pop() }
-    Page {
-        Column(Modifier.fillMaxSize()) {
-            ScreenTitle(stringResource(R.string.compare_readers), onBack = { nav.pop() })
-            Small(stringResource(R.string.compare_hint, OcrLanguages.name(d.lang)), Modifier.padding(horizontal = rowPadH, vertical = 10.dp), maxLines = 4)
-            SelectionContainer {
-                LazyColumn(Modifier.weight(1f)) {
-                    items(readers) { r ->
-                        val t = trials.firstOrNull { it.reader == r }
-                        Column(Modifier.fillMaxWidth().padding(horizontal = rowPadH, vertical = 12.dp)) {
-                            val words = t?.pages?.sumOf { p -> p.split(Regex("\\s+")).count { it.isNotBlank() } } ?: 0
-                            T(readerName(context, r.key).orEmpty(), size = LocalTypo.current.title, maxLines = 1)
-                            Small(when {
-                                t == null -> stringResource(R.string.searching)
-                                t.error != null -> t.error
-                                else -> stringResource(R.string.compare_stats, "%.1f".format(t.millis / 1000.0), words)
-                            }, maxLines = 2)
-                            t?.pages?.forEachIndexed { i, p ->
-                                if (t.pages.size > 1) Small("— ${i + 1} —", Modifier.fillMaxWidth().padding(vertical = 8.dp), align = TextAlign.Center, maxLines = 1)
-                                T(com.freedomfighter.readersscanner.data.Reflow.page(p), Modifier.padding(top = 6.dp), size = LocalTypo.current.small, lineHeightMul = 1.4f)
-                            }
-                        }
-                        Rule()
-                    }
-                }
-            }
-            Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
         }
     }
 }

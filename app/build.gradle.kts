@@ -20,18 +20,10 @@ android {
 
     buildTypes { release { isMinifyEnabled = false } }
 
-    // Both carry Google's ML Kit next to the free engines (the user chooses at first start).
-    // prive: a test build with the comparison screen; its own package, so both can be installed.
+    // One build, with Google's ML Kit next to the free engines (the user chooses at first start).
+    // The flavour is kept for the names of the tasks and of the APK.
     flavorDimensions += "audience"
-    productFlavors {
-        create("publique") { dimension = "audience" }
-        create("prive") {
-            dimension = "audience"
-            applicationIdSuffix = ".prive"
-            versionNameSuffix = "-prive"
-            resValue("string", "app_name", "Reader\\'s Scanner (privé)")
-        }
-    }
+    productFlavors { create("publique") { dimension = "audience" } }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

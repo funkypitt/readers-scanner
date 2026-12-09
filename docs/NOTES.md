@@ -65,22 +65,24 @@
   category Office, no SourceCode line yet (no public GitHub repo), no screenshots (awaiting approval).
 - Tesseract4Android is the single-threaded build: the openmp one aborted in `__kmp_fatal` on arm64
   (seen under the emulator's arm translation). All native libraries are 16 KB aligned.
-- Private: `-Pabis=arm64-v8a assemblePriveDebug` (38 MB, native libraries compressed for this
-  flavour only, so it goes through the Telegram bot).
 - Emulator trap: `-no-snapshot-save` boots from the old quick-boot snapshot, so pushed photos and
   app data vanish at every restart; push the test photo again each time.
 
 ## ML Kit in the public app (1.0.3, user: "we keep ML for the public version, it's just too good")
 
-- Both flavours carry ML Kit (`engine/MlKit.kt` moved to main; the publique stub is gone).
+- The app carries ML Kit (`engine/MlKit.kt` in main).
   First start (`EngineChoiceScreen`, until `engine_chosen`): Google ML Kit (recommended; disabled
   with a note when `GoogleApiAvailability` says Play services are missing) or the free engines;
   sets both steps, changeable per step in the settings. Upgraders from 1.0.2 get the question too.
-- Russian is always read by Tesseract (ML Kit: Latin only). The comparison screen is `prive` only.
+- Russian is always read by Tesseract (ML Kit: Latin only).
 - ML Kit adds `ACCESS_NETWORK_STATE` and sends usage statistics to Google (its data disclosure);
   the F-Droid entry declares NonFreeDep, UpstreamNonFree and Tracking.
 
 ## Two builds (history)
+
+The private build `prive` (its own package, a screen comparing the readers on the same pages) was
+removed on 2026-12-09: since 1.0.3 the public app carries ML Kit too, and the comparison was all
+it added. Only `publique` is left. What follows is how it was.
 
 - `publique` (F-Droid): free software only. `prive` (`applicationIdSuffix .prive`, name
   "Reader's Scanner (privé)"): adds Google ML Kit to compare — document scanner (needs Play

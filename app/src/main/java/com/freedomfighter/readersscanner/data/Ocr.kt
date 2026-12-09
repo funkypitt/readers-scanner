@@ -148,43 +148,4 @@ object Ocr {
         out.outputStream().buffered().use { Pdf.write(it, doc.pages.map { Store.pageFile(doc, it) }, Store.title(doc), layers) }
         Store.ocrDone(doc.id, doc.rev, layers.map { it.text.trim() }, out, Reader.MLKIT.key)
     }
-
-    // --- comparison (private build) ------------------------------------------------------------
-
-    /** What one reader made of a document, and how long it took. */
-    class Trial(val reader: Reader, val pages: List<String>, val millis: Long, val error: String? = null)
-
-    /** Readers that can run on this phone for this language. */
-    fun readers(context: Context, lang: String): List<Reader> = listOfNotNull(
-        Reader.TESSERACT_FAST,
-        if (Models.has(context, lang)) Reader.TESSERACT_BEST else null,
-        if (MlKit.available) Reader.MLKIT else null
-    )
-
-    /** Reads every page with [reader], text only, nothing saved. */
-    suspend fun trial(context: Context, doc: Doc, reader: Reader): Trial {
-        val t0 = System.nanoTime()
-        return try {
-            val pages = when (reader) {
-                Reader.MLKIT -> doc.pages.map { p ->
-                    val bmp = BitmapFactory.decodeFile(Store.pageFile(doc, p).path) ?: return@map ""
-                    MlKit.read(bmp).text.also { bmp.recycle() }
-                }
-                else -> {
-                    val api = tesseract(context, language(doc), reader == Reader.TESSERACT_BEST)
-                    try {
-                        doc.pages.map { p ->
-                            val bmp = Imaging.forReading(Store.pageFile(doc, p), p.filter) ?: return@map ""
-                            api.setVariable("user_defined_dpi", dpi(bmp).toString())
-                            api.setImage(bmp)
-                            api.getUTF8Text().orEmpty().trim().also { api.clear(); bmp.recycle() }
-                        }
-                    } finally { api.recycle() }
-                }
-            }
-            Trial(reader, pages, (System.nanoTime() - t0) / 1_000_000)
-        } catch (e: Exception) {
-            Trial(reader, emptyList(), (System.nanoTime() - t0) / 1_000_000, e.message ?: e.javaClass.simpleName)
-        }
-    }
 }

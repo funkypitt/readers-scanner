@@ -13,8 +13,7 @@ class Word(val text: String, val left: Int, val top: Int, val right: Int, val bo
 class ReadPage(val text: String, val words: List<Word>)
 
 /**
- * Google's engines, present only in the private build (`src/prive`); the public build's
- * stand-in (`src/publique`) says they are not there.
+ * Google's engines (`MlKit`).
  */
 interface GoogleEngines {
     val available: Boolean
